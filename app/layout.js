@@ -1,31 +1,37 @@
+import Link from 'next/link';
+
 export const metadata = {
-  title: "日本小众打卡点指南 | 发现不一样的日本旅行",
-  description: "精选日本各地高颜值拍照机位、动漫圣地与小众旅行路线攻略。",
+  title: '日本四季打卡手账 | 精选小众旅行与季节限定指南',
+  description: '按月份探索日本 1～12 月最值得前往的神社、自然风光与季节限定打卡地。',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="zh-CN">
-      <head>
-        {/* 未来申请到 Google AdSense 后，把官方给的 script 代码粘贴在这里 */}
-      </head>
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", backgroundColor: "#f8fafc", color: "#1e293b" }}>
-        <header style={{ background: "#fff", borderBottom: "1px solid #e2e8f0", padding: "16px 24px" }}>
-          <div style={{ maxWidth: "960px", margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <a href="/" style={{ fontSize: "20px", fontWeight: "bold", textDecoration: "none", color: "#0f172a" }}>
-              🇯🇵 日本打卡点指南
-            </a>
-            <span style={{ fontSize: "14px", color: "#64748b" }}>精选摄影机位与攻略</span>
-          </div>
+      <body style={{ margin: 0, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', backgroundColor: '#FAF9F6', color: '#2D3748' }}>
+        <header style={{ backgroundColor: '#FFFFFF', borderBottom: '1px solid #EDF2F7', padding: '14px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 50 }}>
+          <Link href="/" style={{ textDecoration: 'none', fontSize: '18px', fontWeight: '700', color: '#2B6CB0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span>🗾</span>
+            <span>日本四季打卡手账</span>
+          </Link>
+          <nav style={{ display: 'flex', gap: '20px', fontSize: '14px' }}>
+            <Link href="/" style={{ textDecoration: 'none', color: '#4A5568' }}>月份地图</Link>
+            <Link href="/about" style={{ textDecoration: 'none', color: '#4A5568' }}>关于本站</Link>
+            <Link href="/privacy" style={{ textDecoration: 'none', color: '#4A5568' }}>隐私政策</Link>
+          </nav>
         </header>
 
-        <main style={{ maxWidth: "960px", margin: "24px auto", padding: "0 16px", minHeight: "75vh" }}>
+        <main style={{ minHeight: 'calc(100vh - 120px)' }}>
           {children}
         </main>
 
-        <footer style={{ background: "#fff", borderTop: "1px solid #e2e8f0", padding: "24px", textAlign: "center", fontSize: "13px", color: "#64748b" }}>
-          <p>© {new Date().getFullYear()} 日本打卡点指南 · All Rights Reserved</p>
-          <p>本站部分内容用于旅行参考 · 隐私政策与免责声明</p>
+        <footer style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid #EDF2F7', padding: '20px 24px', textAlign: 'center', fontSize: '13px', color: '#718096' }}>
+          <div style={{ marginBottom: '8px', display: 'flex', justifyContent: 'center', gap: '16px' }}>
+            <Link href="/about" style={{ color: '#718096', textDecoration: 'none' }}>关于本站</Link>
+            <span>·</span>
+            <Link href="/privacy" style={{ color: '#718096', textDecoration: 'none' }}>隐私政策与免责声明</Link>
+          </div>
+          <div>© {new Date().getFullYear()} 日本四季打卡手账 · All Rights Reserved</div>
         </footer>
       </body>
     </html>
