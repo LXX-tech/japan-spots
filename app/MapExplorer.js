@@ -191,15 +191,12 @@ gap: '8px',
 cursor: 'pointer',
 }}
 >
-<span style={{ fontSize: '11px', color: '#2B6CB0', backgroundColor: '#EBF8FF', padding: '2px 7px', borderRadius: '6px', fontWeight: '700' }}>
-{spot.prefecture}
+                {`[${spot.prefecture}] ${spot.title} · 查看攻略 →`}
+              </Link>
+            </div>
+          );
+        })}
 
-{spot.title}
-<span style={{ color: '#3182CE', fontWeight: '700' }}>查看攻略 →
-
-
-);
-})}
 {positionedSpots.length === 0 && (
 <div style={{
 position: 'absolute',
