@@ -178,3 +178,44 @@ export default function MapExplorer({ spots }) {
                   backgroundColor: isHovered ? '#FFFFFF' : 'rgba(255, 255, 255, 0.96)',
                   padding: '9px 15px',
                   borderRadius: '12px',
+boxShadow: isHovered ? '0 8px 24px rgba(49, 130, 206, 0.25)' : '0 4px 14px rgba(0, 0, 0, 0.1)',
+border: isHovered ? '1.5px solid #3182CE' : '1px solid #E2E8F0',
+textDecoration: 'none',
+color: '#1A202C',
+fontSize: '13.5px',
+fontWeight: '600',
+whiteSpace: 'nowrap',
+display: 'flex',
+alignItems: 'center',
+gap: '8px',
+cursor: 'pointer',
+}}
+>
+<span style={{ fontSize: '11px', color: '#2B6CB0', backgroundColor: '#EBF8FF', padding: '2px 7px', borderRadius: '6px', fontWeight: '700' }}>
+{spot.prefecture}
+
+{spot.title}
+<span style={{ color: '#3182CE', fontWeight: '700' }}>查看攻略 →
+
+
+);
+})}
+{positionedSpots.length === 0 && (
+<div style={{
+position: 'absolute',
+bottom: '24px',
+right: '24px',
+backgroundColor: '#FFFFFF',
+padding: '16px 20px',
+borderRadius: '14px',
+boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+maxWidth: '300px',
+fontSize: '13px',
+color: '#4A5568',
+}}>
+✨ {selectedMonth} 的私藏打卡攻略正在整理更新中，你可以先点击左侧其他带数字徽章的月份探索！
+
+)}
+
+);
+}
