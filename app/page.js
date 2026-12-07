@@ -7,13 +7,10 @@ export default async function HomePage() {
     <div>
       <div style={{ textAlign: "center", marginBottom: "32px" }}>
         <h1 style={{ fontSize: "28px", marginBottom: "8px" }}>探索日本精选打卡地</h1>
-        <p style={{ color: "#64748b" }}>实时同步 Notion 数据库 · 持续更新中</p>
+        <p style={{ color: "#64748b" }}>精选日本小众摄影机位与深度旅行攻略</p>
       </div>
 
-      {/* 顶部横幅广告预留位 */}
-      <div style={{ background: "#e2e8f0", padding: "12px", textAlign: "center", borderRadius: "8px", marginBottom: "24px", fontSize: "12px", color: "#64748b" }}>
-        [ Google AdSense 首页横幅广告预留位 ]
-      </div>
+      {/* 未来接入广告时，直接将官方广告代码粘贴在此注释下方即可，目前页面保持完全隐藏 */}
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "20px" }}>
         {spots.map((spot) => (
