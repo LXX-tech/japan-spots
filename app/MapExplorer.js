@@ -44,13 +44,12 @@ export default function MapExplorer({ spots }) {
     return {
       ...spot,
       x: base.x + samePrefCount * 2.5,
-      y: base.y + samePrefCount * 4.5,
+      y: base.y + samePrefCount * 5.0,
     };
   });
 
   return (
     <div style={{ width: '100vw', maxWidth: '100%', boxSizing: 'border-box', padding: '16px 24px', display: 'flex', flexWrap: 'wrap', gap: '20px', minHeight: 'calc(100vh - 115px)' }}>
-      {/* 左侧全高月份选择栏 */}
       <aside style={{ flex: '0 0 220px', backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '18px', boxShadow: '0 4px 12px rgba(0,0,0,0.04)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
         <div>
           <div style={{ fontSize: '15px', fontWeight: '700', marginBottom: '14px', color: '#2D3748', paddingLeft: '4px' }}>
@@ -98,123 +97,109 @@ export default function MapExplorer({ spots }) {
         </div>
       </aside>
 
-      {/* 右侧铺满剩余屏幕的马卡龙日本地图 */}
-      <section style={{ flex: '1 1 600px', backgroundColor: '#EEF6FA', borderRadius: '20px', padding: '24px', position: 'relative', minHeight: '640px', boxShadow: '0 4px 16px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
+      <section style={{ flex: '1 1 600px', backgroundColor: '#EEF6FA', borderRadius: '20px', padding: '24px', position: 'relative', minHeight: '640px', boxShadow: '0 4px 16px rgba(0,0,0,0.04)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', top: '22px', left: '26px', zIndex: 10 }}>
           <h1 style={{ margin: 0, fontSize: '22px', color: '#1A365D' }}>
-            {selectedMonth} · 日本精选打卡推荐
+            {selectedMonth + ' · 日本精选打卡推荐'}
           </h1>
           <p style={{ margin: '6px 0 0', fontSize: '13px', color: '#4A5568' }}>
             点击地图上的文章标题卡片，查看详细攻略与交通指南
           </p>
         </div>
 
-        {/* 精致自然轮廓的马卡龙分色日本地图 */}
-        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" style={{ width: '100%', height: '100%', maxHeight: '80vh' }}>
-          {/* 北海道 */}
-          <path d="M74.5,14.5 C76,11 79,7 81.5,7.5 C84,8 88,11 92,10.5 C93.5,12 91,15 93.5,17 C91,19 88,19.5 85.5,22.5 C83,24.5 81,22 78.5,21.5 C76.5,22.5 74,24 73,21.5 C72.5,19 75,17 74.5,14.5 Z" fill="#C6F6D5" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
-          {/* 东北 */}
-          <path d="M73.5,29 C75.5,28.5 77.5,30.5 77.5,33.5 C78.5,37 78,42 76.5,46 C75.5,49 74,51.5 72.5,52 C70.5,52.5 68.5,51.5 68.5,49 C69.5,45 70,39 70.5,34 C71,31 72,29.5 73.5,29 Z" fill="#D9F99D" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
-          {/* 关东 */}
-          <path d="M68.5,52 C71,51.5 73.5,53 74,56 C74.5,59 73.5,63 71.5,64.5 C70,64 69.5,62 68.5,63.5 C67,64.5 65,64 64.5,61.5 C64,58.5 65.5,54 68.5,52 Z" fill="#FED7E2" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
-          {/* 中部 */}
-          <path d="M68.5,49 C66,50 61,51 57,52.5 C54.5,53.5 53,56 52.5,59 C52,61.5 54,64.5 56.5,66 C59,66.5 62.5,66 64.5,64.5 C64.5,61.5 65.5,54 68.5,52 Z" fill="#FEF08A" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
-          {/* 关西 */}
-          <path d="M52.5,59 C50,58.5 47,59 45.5,61 C44.5,63 45.5,66 47,68.5 C48.5,71 50.5,71.5 52.5,69.5 C54,68 54.5,66 56.5,66 C54,64.5 52,61.5 52.5,59 Z" fill="#E9D8FD" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
-          {/* 中国地区 */}
-          <path d="M45.5,61 C42,60.5 37,61.5 33,63.5 C30,65 28.5,67 29.5,68.5 C31.5,69 36,68 40.5,67.5 C43.5,67 45.5,66.5 47,65.5 C45.5,64 45,62.5 45.5,61 Z" fill="#FED7AA" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
-          {/* 四国 */}
-          <path d="M36,69.5 C39,68.5 42.5,68.5 44.5,70 C45.5,71.5 43.5,74 41,74.5 C38.5,75 35.5,74 35,72 C34.8,70.8 35.2,70 36,69.5 Z" fill="#FBCFE8" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
-          {/* 九州 */}
-          <path d="M28.5,69.5 C30.5,70.5 31,73.5 30,77 C29,81 27.5,85 25,86.5 C23,86.5 22,83.5 21.5,80 C20.5,77 19.5,74.5 21.5,72 C23.5,70 26.5,69 28.5,69.5 Z" fill="#BAE6FD" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
-          {/* 冲绳群岛 */}
-          <rect x="6" y="82" width="12" height="12" rx="2" fill="rgba(255,255,255,0.4)" stroke="#90CDF4" strokeDasharray="1,1" strokeWidth="0.4" />
-          <path d="M9.5,89.5 C11,88 13,86.5 14.5,87 C15.2,87.8 13.5,89.5 11.5,91 C10.2,91.5 9,90.5 9.5,89.5 Z" fill="#BAE6FD" stroke="#FFFFFF" strokeWidth="0.4" />
+        <div style={{ position: 'relative', width: 'min(100%, 620px)', aspectRatio: '1 / 1' }}>
+          <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%', display: 'block' }}>
+            <path d="M74.5,14.5 C76,11 79,7 81.5,7.5 C84,8 88,11 92,10.5 C93.5,12 91,15 93.5,17 C91,19 88,19.5 85.5,22.5 C83,24.5 81,22 78.5,21.5 C76.5,22.5 74,24 73,21.5 C72.5,19 75,17 74.5,14.5 Z" fill="#C6F6D5" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
+            <path d="M73.5,29 C75.5,28.5 77.5,30.5 77.5,33.5 C78.5,37 78,42 76.5,46 C75.5,49 74,51.5 72.5,52 C70.5,52.5 68.5,51.5 68.5,49 C69.5,45 70,39 70.5,34 C71,31 72,29.5 73.5,29 Z" fill="#D9F99D" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
+            <path d="M68.5,52 C71,51.5 73.5,53 74,56 C74.5,59 73.5,63 71.5,64.5 C70,64 69.5,62 68.5,63.5 C67,64.5 65,64 64.5,61.5 C64,58.5 65.5,54 68.5,52 Z" fill="#FED7E2" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
+            <path d="M68.5,49 C66,50 61,51 57,52.5 C54.5,53.5 53,56 52.5,59 C52,61.5 54,64.5 56.5,66 C59,66.5 62.5,66 64.5,64.5 C64.5,61.5 65.5,54 68.5,52 Z" fill="#FEF08A" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
+            <path d="M52.5,59 C50,58.5 47,59 45.5,61 C44.5,63 45.5,66 47,68.5 C48.5,71 50.5,71.5 52.5,69.5 C54,68 54.5,66 56.5,66 C54,64.5 52,61.5 52.5,59 Z" fill="#E9D8FD" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
+            <path d="M45.5,61 C42,60.5 37,61.5 33,63.5 C30,65 28.5,67 29.5,68.5 C31.5,69 36,68 40.5,67.5 C43.5,67 45.5,66.5 47,65.5 C45.5,64 45,62.5 45.5,61 Z" fill="#FED7AA" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
+            <path d="M36,69.5 C39,68.5 42.5,68.5 44.5,70 C45.5,71.5 43.5,74 41,74.5 C38.5,75 35.5,74 35,72 C34.8,70.8 35.2,70 36,69.5 Z" fill="#FBCFE8" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
+            <path d="M28.5,69.5 C30.5,70.5 31,73.5 30,77 C29,81 27.5,85 25,86.5 C23,86.5 22,83.5 21.5,80 C20.5,77 19.5,74.5 21.5,72 C23.5,70 26.5,69 28.5,69.5 Z" fill="#BAE6FD" stroke="#FFFFFF" strokeWidth="0.5" strokeLinejoin="round" />
+            <rect x="6" y="82" width="12" height="12" rx="2" fill="rgba(255,255,255,0.4)" stroke="#90CDF4" strokeDasharray="1,1" strokeWidth="0.4" />
+            <path d="M9.5,89.5 C11,88 13,86.5 14.5,87 C15.2,87.8 13.5,89.5 11.5,91 C10.2,91.5 9,90.5 9.5,89.5 Z" fill="#BAE6FD" stroke="#FFFFFF" strokeWidth="0.4" />
 
-          {positionedSpots.length > 1 && (
-            <polyline
-              points={positionedSpots.map((s) => `${s.x},${s.y}`).join(' ')}
-              fill="none"
-              stroke="#3182CE"
-              strokeWidth="0.4"
-              strokeDasharray="1.2,1.2"
-            />
-          )}
-        </svg>
+            {positionedSpots.length > 1 && (
+              <polyline
+                points={positionedSpots.map((s) => s.x + ',' + s.y).join(' ')}
+                fill="none"
+                stroke="#3182CE"
+                strokeWidth="0.4"
+                strokeDasharray="1.2,1.2"
+              />
+            )}
+          </svg>
 
-        {/* 悬浮定位点 + 可点击跳转到文章详情页的标题卡片 */}
-        {positionedSpots.map((spot) => {
-          const isHovered = hoveredId === spot.id;
-          return (
-            <div
-              key={spot.id}
-              onMouseEnter={() => setHoveredId(spot.id)}
-              onMouseLeave={() => setHoveredId(null)}
-              style={{
-                position: 'absolute',
-                left: `${spot.x}%`,
-                top: `${spot.y}%`,
-                transform: isHovered ? 'translate(-10px, -54%) scale(1.04)' : 'translate(-10px, -50%)',
-                transition: 'all 0.2s ease',
-                zIndex: isHovered ? 30 : 20,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-              }}
-            >
-              <span style={{
-                width: '14px',
-                height: '14px',
-                borderRadius: '50%',
-                backgroundColor: '#E53E3E',
-                border: '3px solid #FFFFFF',
-                boxShadow: isHovered ? '0 0 0 6px rgba(229, 62, 62, 0.35)' : '0 0 0 4px rgba(229, 62, 62, 0.25)',
-                flexShrink: 0,
-              }} />
-
-              <Link
-                href={`/spot/${spot.slug}`}
+          {positionedSpots.map((spot) => {
+            const isHovered = hoveredId === spot.id;
+            return (
+              <div
+                key={spot.id}
+                onMouseEnter={() => setHoveredId(spot.id)}
+                onMouseLeave={() => setHoveredId(null)}
                 style={{
-                  backgroundColor: isHovered ? '#FFFFFF' : 'rgba(255, 255, 255, 0.96)',
-                  padding: '9px 15px',
-                  borderRadius: '12px',
-boxShadow: isHovered ? '0 8px 24px rgba(49, 130, 206, 0.25)' : '0 4px 14px rgba(0, 0, 0, 0.1)',
-border: isHovered ? '1.5px solid #3182CE' : '1px solid #E2E8F0',
-textDecoration: 'none',
-color: '#1A202C',
-fontSize: '13.5px',
-fontWeight: '600',
-whiteSpace: 'nowrap',
-display: 'flex',
-alignItems: 'center',
-gap: '8px',
-cursor: 'pointer',
-}}
->
-                {`[${spot.prefecture}] ${spot.title} · 查看攻略 →`}
-              </Link>
-            </div>
-          );
-        })}
+                  position: 'absolute',
+                  left: spot.x + '%',
+                  top: spot.y + '%',
+                  transform: isHovered ? 'translate(-7px, -54%) scale(1.04)' : 'translate(-7px, -50%)',
+                  transition: 'all 0.2s ease',
+                  zIndex: isHovered ? 30 : 20,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                }}
+              >
+                <span style={{
+                  width: '14px',
+                  height: '14px',
+                  borderRadius: '50%',
+                  backgroundColor: '#E53E3E',
+                  border: '3px solid #FFFFFF',
+                  boxShadow: isHovered ? '0 0 0 6px rgba(229, 62, 62, 0.35)' : '0 0 0 4px rgba(229, 62, 62, 0.25)',
+                  flexShrink: 0,
+                }} />
 
-{positionedSpots.length === 0 && (
-<div style={{
-position: 'absolute',
-bottom: '24px',
-right: '24px',
-backgroundColor: '#FFFFFF',
-padding: '16px 20px',
-borderRadius: '14px',
-boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
-maxWidth: '300px',
-fontSize: '13px',
-color: '#4A5568',
-}}>
-            ✨ {selectedMonth} 的私藏打卡攻略正在整理更新中，你可以先点击左侧其他带数字徽章的月份探索！
+                <Link
+                  href={'/spot/' + spot.slug}
+                  style={{
+                    backgroundColor: isHovered ? '#FFFFFF' : 'rgba(255, 255, 255, 0.96)',
+                    padding: '8px 14px',
+                    borderRadius: '12px',
+                    boxShadow: isHovered ? '0 8px 24px rgba(49, 130, 206, 0.25)' : '0 4px 14px rgba(0, 0, 0, 0.1)',
+                    border: isHovered ? '1.5px solid #3182CE' : '1px solid #E2E8F0',
+                    textDecoration: 'none',
+                    color: '#1A202C',
+                    fontSize: '13px',
+                    fontWeight: '600',
+                    whiteSpace: 'nowrap',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {'[' + spot.prefecture + '] ' + spot.title + ' · 查看攻略 →'}
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+
+        {positionedSpots.length === 0 && (
+          <div style={{
+            position: 'absolute',
+            bottom: '24px',
+            right: '24px',
+            backgroundColor: '#FFFFFF',
+            padding: '16px 20px',
+            borderRadius: '14px',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+            maxWidth: '300px',
+            fontSize: '13px',
+            color: '#4A5568',
+          }}>
+            {'✨ ' + selectedMonth + ' 的私藏打卡攻略正在整理更新中，你可以先点击左侧其他带数字徽章的月份探索！'}
           </div>
         )}
       </section>
     </div>
   );
 }
-
